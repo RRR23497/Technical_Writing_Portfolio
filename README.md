@@ -1,6 +1,6 @@
 # Technical Writing Portfolio
 
-**Ritu Rajpurohit**  
+**Ritu**  
 Senior Technical Writer | Product & Developer Documentation | Cloud-Native Systems | API Documentation | Docs-as-Code | AI-Assisted Authoring
 
 I am a Senior Technical Writer with 5 years of experience creating product, developer-facing, API, and cloud-native documentation from scratch. My work focuses on complex distributed and cloud environments (Kubernetes, OpenShift, AWS, GKE), lab-based technical validation, information architecture, docs-as-code workflows, and human-verified AI-assisted documentation automation.
