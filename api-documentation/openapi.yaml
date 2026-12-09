@@ -1,0 +1,401 @@
+openapi: 3.0.3
+info:
+  title: CloudConfig Configuration API
+  version: 4.2.0
+  description: >
+    REST API for creating, retrieving, updating, and deleting application
+    configuration profiles in CloudConfig Service 4.2.
+servers:
+  - url: https://api.cloudconfig.example.com/v1
+    description: Production API v1
+
+security:
+  - BearerAuth: []
+
+tags:
+  - name: Configurations
+    description: Manage service configuration profiles
+
+paths:
+  /configurations:
+    post:
+      tags:
+        - Configurations
+      summary: Create a configuration profile
+      description: Creates a new configuration profile and validates mandatory fields before storing it.
+      operationId: createConfiguration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfigurationCreateRequest'
+            example:
+              name: prod-gateway-01
+              environment: production
+              serviceType: api-gateway
+              timeoutMs: 3000
+              retryPolicy:
+                maxAttempts: 3
+                backoffMs: 500
+      responses:
+        '201':
+          description: Configuration profile created
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigurationProfile'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /configurations/{configurationId}:
+    parameters:
+      - $ref: '#/components/parameters/ConfigurationId'
+
+    get:
+      tags:
+        - Configurations
+      summary: Retrieve a configuration profile
+      description: Returns the full configuration object and validation status for a specific profile ID.
+      operationId: getConfiguration
+      responses:
+        '200':
+          description: Configuration profile retrieved
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigurationProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    patch:
+      tags:
+        - Configurations
+      summary: Update a configuration profile
+      description: Updates one or more mutable fields on an existing configuration profile. Omitted fields remain unchanged.
+      operationId: updateConfiguration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfigurationUpdateRequest'
+            example:
+              timeoutMs: 4500
+      responses:
+        '200':
+          description: Configuration profile updated
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigurationProfile'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - Configurations
+      summary: Delete a configuration profile
+      description: Permanently removes a configuration profile. Active profiles attached to a running workload cannot be deleted until detached.
+      operationId: deleteConfiguration
+      responses:
+        '204':
+          description: Configuration profile deleted
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: Bearer access token passed in the Authorization header.
+
+  parameters:
+    ConfigurationId:
+      name: configurationId
+      in: path
+      required: true
+      description: Unique identifier of the configuration profile.
+      schema:
+        type: string
+        example: cfg-12345
+
+  headers:
+    XRequestId:
+      description: Unique request identifier for support and troubleshooting.
+      schema:
+        type: string
+        example: req-9f8e7d6c5b4a
+
+  schemas:
+    RetryPolicy:
+      type: object
+      properties:
+        maxAttempts:
+          type: integer
+          minimum: 0
+          maximum: 5
+          description: Maximum retry attempts on transient 5xx errors.
+          example: 3
+        backoffMs:
+          type: integer
+          minimum: 0
+          description: Backoff interval between retries in milliseconds.
+          example: 500
+
+    ConfigurationCreateRequest:
+      type: object
+      required:
+        - name
+        - environment
+        - serviceType
+      properties:
+        name:
+          type: string
+          minLength: 3
+          maxLength: 64
+          pattern: '^[a-z0-9-]+$'
+          description: Unique profile name (3 to 64 lowercase alphanumeric characters or hyphens).
+          example: prod-gateway-01
+        environment:
+          type: string
+          enum:
+            - development
+            - staging
+            - production
+          description: Target deployment environment.
+          example: production
+        serviceType:
+          type: string
+          enum:
+            - api-gateway
+            - worker
+            - data-sync
+          description: Target service tier.
+          example: api-gateway
+        timeoutMs:
+          type: integer
+          minimum: 100
+          maximum: 30000
+          default: 5000
+          description: Request timeout in milliseconds.
+          example: 3000
+        retryPolicy:
+          $ref: '#/components/schemas/RetryPolicy'
+
+    ConfigurationUpdateRequest:
+      type: object
+      properties:
+        serviceType:
+          type: string
+          enum:
+            - api-gateway
+            - worker
+            - data-sync
+          description: Updated service tier.
+        timeoutMs:
+          type: integer
+          minimum: 100
+          maximum: 30000
+          description: Updated request timeout in milliseconds.
+          example: 4500
+        retryPolicy:
+          $ref: '#/components/schemas/RetryPolicy'
+
+    ConfigurationProfile:
+      type: object
+      required:
+        - id
+        - name
+        - environment
+        - serviceType
+        - status
+        - lastValidatedAt
+      properties:
+        id:
+          type: string
+          example: cfg-12345
+        name:
+          type: string
+          example: prod-gateway-01
+        environment:
+          type: string
+          enum:
+            - development
+            - staging
+            - production
+          example: production
+        serviceType:
+          type: string
+          enum:
+            - api-gateway
+            - worker
+            - data-sync
+          example: api-gateway
+        timeoutMs:
+          type: integer
+          minimum: 100
+          maximum: 30000
+          example: 3000
+        retryPolicy:
+          $ref: '#/components/schemas/RetryPolicy'
+        status:
+          type: string
+          enum:
+            - pending
+            - active
+          example: active
+        lastValidatedAt:
+          type: string
+          format: date-time
+          description: UTC timestamp of the most recent validation run.
+          example: '2026-10-14T09:15:00Z'
+        validationErrors:
+          type: array
+          description: List of field or dependency validation errors (empty when healthy).
+          items:
+            type: string
+          example: []
+
+    ErrorDetail:
+      type: object
+      properties:
+        field:
+          type: string
+          example: timeoutMs
+        reason:
+          type: string
+          example: Value 45000 exceeds maximum allowed limit of 30000.
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+              example: INVALID_PARAMETER
+            message:
+              type: string
+              example: Configuration validation failed.
+            details:
+              type: array
+              items:
+                $ref: '#/components/schemas/ErrorDetail'
+
+  responses:
+    BadRequest:
+      description: Required fields are missing or fail schema validation.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: INVALID_PARAMETER
+              message: Configuration validation failed.
+              details:
+                - field: timeoutMs
+                  reason: Value 45000 exceeds maximum allowed limit of 30000.
+
+    Unauthorized:
+      description: Bearer token is missing, malformed, or expired.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: UNAUTHORIZED
+              message: Authentication credentials are missing or invalid.
+
+    NotFound:
+      description: No configuration profile matches the specified configurationId.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: NOT_FOUND
+              message: Configuration profile cfg-12345 was not found.
+
+    Conflict:
+      description: A profile with the same name already exists, or the profile is attached to a running service.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: RESOURCE_CONFLICT
+              message: A configuration profile with this name already exists.
+
+    InternalServerError:
+      description: The server encountered an unexpected error. Retry with exponential backoff.
+      headers:
+        X-Request-Id:
+          $ref: '#/components/headers/XRequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: INTERNAL_ERROR
+              message: An unexpected error occurred. Retry the request with exponential backoff.
