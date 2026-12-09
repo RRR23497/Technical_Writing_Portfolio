@@ -1,74 +1,122 @@
 # Documentation Style Guide
 
-## Voice and tone
+This guide defines voice, structure, technical formatting, and editorial review standards for product and developer documentation.
 
-Use clear, concise, task-oriented language.
+---
 
-Prefer:
+## Voice and Tone
 
-> Select **Save** to create the profile.
+Use clear, concise, active, task-oriented language. Address the reader directly as "you."
 
-Avoid:
+**Prefer:**
 
-> You should now go ahead and click on the Save button.
+> Select **Save** to create the service profile.
 
-## Headings
+**Avoid:**
 
-Use headings that describe the reader's task or the information being presented.
+> You should now go ahead and click on the Save button so that the profile can be created.
 
-Good:
+---
+
+## Headings and Scannability
+
+Write headings that clearly describe the task or technical concept so both human readers and search systems can locate answers quickly.
+
+**Prefer:**
 
 ```text
-Configure a service profile
+Configure a Service Profile
+Resolve Pending Profile Activation
 ```
 
-Avoid vague headings such as:
+**Avoid:**
 
 ```text
-Things to know
+Things to Know
+Additional Information
 ```
 
-## Procedures
+- Maintain sequential heading levels (`H1` -> `H2` -> `H3`) without skipping levels.
+- Keep paragraphs short (2 to 4 lines) and use tables for multi-attribute parameter references.
 
-Use numbered steps for sequential tasks.
+---
 
-Use bullets for non-sequential information.
+## Procedures and Lists
 
-## UI elements
+- Use **numbered lists** for sequential tasks where order matters.
+- Use **bulleted lists** for unordered options, prerequisites, or itemized features.
+- State prerequisites before Step 1 and include a verification step or expected output at the end of a procedure.
 
-Use bold formatting for interface labels:
+---
+
+## UI Elements
+
+Use **bold** formatting for visible interface labels and navigation paths:
 
 - **Save**
 - **Settings**
-- **Service Profiles**
+- **Administration > Service Profiles**
+
+---
+
+## Code, CLI, and API Formatting
+
+- Use inline backticks for CLI commands, flags, API endpoints, JSON/YAML fields, HTTP status codes, environment variables, and file paths (for example, `POST /v1/configurations`, `timeoutMs`, `prod-gateway-profile.yaml`).
+- Always add a language identifier to fenced code blocks (`bash`, `yaml`, `json`, `python`, `http`, or `text`).
+- Break long `curl` or CLI commands across multiple lines with `\` so readers can inspect headers and flags cleanly.
+- Include realistic request and response payloads alongside required types, defaults, and value limits.
+
+---
+
+## Security and Placeholders
+
+- Use clearly marked placeholders (`<access-token>`, `<profile-name>`) or environment variables (`$CLOUDCONFIG_TOKEN`) in all commands and code snippets.
+- Do not include real API keys, bearer tokens, passwords, customer identifiers, or restricted internal URLs in documentation or screenshots.
+
+---
 
 ## Terminology
 
-Use one term consistently for the same concept.
+Use one term consistently for the same concept across all guides, API docs, and release notes.
 
-For example, if the product uses **service profile**, do not alternate between:
+For example, if the product defines **service profile**, do not alternate between:
 
 - service profile
 - service configuration
 - service template
 
-unless these represent distinct concepts.
+unless those terms refer to distinct product objects.
 
-## Error messages
+---
 
-Document the observable error, likely cause, and resolution.
+## Links
 
-## Editorial checklist
+Use descriptive link text that tells the reader where the link leads.
 
-Before publishing, verify:
+- **Prefer:** See the [Troubleshooting Guide](../troubleshooting/Troubleshooting-Guide.md).
+- **Avoid:** Click [here](../troubleshooting/Troubleshooting-Guide.md) for troubleshooting.
 
-- [ ] Technical accuracy
-- [ ] Terminology consistency
-- [ ] Complete prerequisites
-- [ ] Complete procedures
-- [ ] Correct UI labels
-- [ ] Working links
-- [ ] Appropriate examples
-- [ ] Consistent formatting
-- [ ] Technical review completed
-- [ ] Editorial review completed
+---
+
+## Error Messages and Troubleshooting
+
+Structure every troubleshooting entry around four elements:
+
+1. **Symptom:** What the user observes (status, HTTP code, or log line).
+2. **Common causes:** Why the failure occurs.
+3. **Resolution:** Concrete diagnostic commands and corrective steps.
+4. **Escalation bundle:** Specific IDs, timestamps, headers, or logs to collect if the issue persists.
+
+---
+
+## Editorial Review Checklist
+
+Before merging or publishing documentation, verify:
+
+- [ ] Technical behavior, CLI commands, and code snippets are verified against source material or testing
+- [ ] Terminology and capitalization are consistent across related topics
+- [ ] Prerequisites, permissions, and expected results are complete
+- [ ] UI labels, code blocks, and placeholders follow formatting standards
+- [ ] No credentials, secrets, or restricted internal references appear in examples
+- [ ] Internal relative links and anchors resolve cleanly
+- [ ] Technical (SME) review and editorial review are complete

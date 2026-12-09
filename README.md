@@ -1,30 +1,29 @@
 # Technical Writing Portfolio
 
-Senior Technical Writer | Enterprise B2B Products | Telecom & Networking | API & Product Documentation | AI-Assisted Authoring | Docs-as-Code
-I am a technical writer with experience creating and maintaining enterprise product documentation in collaboration with Product Management, Engineering, QA, and other cross-functional teams.
+**Ritu Rajpurohit**  
+Senior Technical Writer | Product & Developer Documentation | Cloud-Native Systems | API Documentation | Docs-as-Code | AI-Assisted Authoring
 
-## Areas of expertise
+I am a Senior Technical Writer with 5 years of experience creating product, developer-facing, API, and cloud-native documentation from scratch. My work focuses on complex distributed and cloud environments (Kubernetes, OpenShift, AWS, GKE), lab-based technical validation, information architecture, docs-as-code workflows, and human-verified AI-assisted documentation automation.
 
-- Product and technical documentation
-- Enterprise B2B software documentation
-- Networking and telecom concepts
-- Task-based and reference documentation
-- API documentation
-- Troubleshooting content
-- Release notes
-- Documentation planning and editorial quality
-- Git/version-controlled documentation workflows
-- Agile and SDLC environments
+## Core Focus Areas
 
-## Portfolio samples
+- Product, feature, installation, and lifecycle operations documentation written from scratch
+- API reference documentation (authentication, request/response schemas, error handling, and code examples)
+- Cloud-native deployment, CLI, and YAML/JSON configuration documentation
+- AI-assisted authoring workflows, source-to-document verification, and team enablement
+- Docs-as-code workflows using Git, Markdown, pull requests, and automated validation
+- Information architecture, content reuse, metadata organization, and searchability
 
-| Sample | What it demonstrates |
-|---|---|
-| [REST API Guide](api-documentation/REST-API-Guide.md) | API reference and task-oriented documentation |
-| [Product Configuration Guide](product-documentation/Product-Configuration-Guide.md) | Product documentation and information architecture |
-| [Troubleshooting Guide](troubleshooting/Troubleshooting-Guide.md) | Diagnostic, task-based technical writing |
-| [Release Notes](release-notes/Release-Notes.md) | Concise release communication |
-| [Documentation Workflow](documentation-process/Documentation-Workflow.md) | Documentation lifecycle and cross-functional collaboration |
-| [Style Guide](samples/Documentation-Style-Guide.md) | Editorial standards and content quality |
+## Portfolio Samples
 
-> Note: These portfolio samples are independently created examples intended to demonstrate documentation approach and writing ability. They do not contain confidential company or customer information.
+| Sample | Focus | What It Demonstrates |
+|---|---|---|
+| [AI-Assisted Technical Authoring](ai-workflows/AI-Assisted-Authoring.md) | AI Workflows & QA | Real-world AI workflow design, source validation, release sanity automation, and team enablement |
+| [REST API Guide](api-documentation/REST-API-Guide.md) | Developer & API Docs | End-to-end CRUD reference with authentication, `curl` and Python examples, and error handling |
+| [Product Configuration Guide](product-documentation/Product-Configuration-Guide.md) | Cloud & Config Docs | Task-based YAML configuration, parameter reference, CLI validation, and verification |
+| [Troubleshooting Guide](troubleshooting/Troubleshooting-Guide.md) | Diagnostics | Symptom-to-resolution playbooks with CLI checks, error logs, and escalation criteria |
+| [Docs-as-Code Workflow](docs-as-code/Docs-as-Code-Workflow.md) | Engineering Process | Git branching, review checklists, CI/CD checks, and integrating AI into docs pipelines |
+| [Release Notes (v4.2)](release-notes/Release-Notes.md) | Release Comms | Concise feature, API, bug-fix, and upgrade notes linked directly to technical guides |
+| [Documentation Style Guide](samples/Documentation-Style-Guide.md) | Editorial Standards | Voice, developer formatting, security hygiene, and editorial review standards |
+
+> Note: Product samples use a fictional service (**CloudConfig Service**) and contain no confidential company, customer, or proprietary information.

@@ -1,41 +1,47 @@
-# Release Notes — Example Product 4.2
+# Release Notes: CloudConfig Service 4.2
 
-## Overview
+**Release Date:** October 2026
 
-Version 4.2 introduces configuration validation improvements, API enhancements, and usability updates.
+Version 4.2 introduces pre-activation schema validation, richer status metadata in the Configuration API, and improved CLI diagnostics for troubleshooting profile activation failures.
 
-## New features
+---
 
-### Configuration validation
+## New Features
 
-The product now validates mandatory configuration values before a service profile can be activated.
+### Pre-Activation Schema and Dependency Validation
+CloudConfig now validates mandatory fields, numeric limits (`timeoutMs`, `retryPolicy.maxAttempts`), and required service dependencies before activating a profile. Administrators can run `cloudconfig profile validate -f <file>` prior to deployment to catch configuration errors early.
 
-**Benefit:** Configuration errors can be identified before activation.
+### Extended Status Metadata in Configuration API
+`GET /v1/configurations/{configurationId}` now returns two additional fields in the response body:
+- `lastValidatedAt`: UTC timestamp of the most recent validation run.
+- `validationErrors`: Array of field-level or dependency validation errors (empty when healthy).
 
-### API enhancements
-
-The Configuration API now provides additional status information when retrieving service profiles.
+---
 
 ## Improvements
 
-- Improved error messages for invalid configuration values.
-- Improved navigation within the Service Profiles page.
-- Improved validation feedback.
+- **Actionable API validation errors:** `400 Bad Request` responses now include a structured `error.details` array identifying the exact field name and failed constraint.
+- **Faster profile filtering in the console:** Added environment and status filters to **Administration > Service Profiles** to locate `pending` profiles without scrolling across namespaces.
+- **Structured CLI output:** `cloudconfig profile describe` now displays `Last Validated` timestamps and dependency health failures directly in the summary block.
 
-## Fixed issues
+---
 
-- Resolved an issue where certain service profiles could remain in a pending state after a successful configuration update.
-- Resolved an issue with incomplete validation messages.
+## Fixed Issues
 
-## Compatibility
+- Fixed an issue where service profiles could remain stuck in the `pending` state after a transient health-check failure cleared on a required dependency.
+- Fixed an issue where `PATCH /v1/configurations/{configurationId}` returned an empty error message when `timeoutMs` exceeded `30000`.
 
-Review the product compatibility matrix before upgrading an existing deployment.
+---
 
-## Documentation
+## Upgrade and Compatibility Notes
 
-Updated documentation includes:
+- **CLI compatibility:** Upgrade `cloudconfig` CLI to `4.2.0` or later to use `cloudconfig profile validate`.
+- **Backward compatibility:** Existing `v1` API clients continue to work without breaking changes. Clients that enforce strict JSON response schemas should allow the new `lastValidatedAt` and `validationErrors` fields.
 
-- Configuration procedures
-- API reference information
-- Troubleshooting guidance
-- Upgrade considerations
+---
+
+## Related Documentation
+
+- [Product Configuration Guide](../product-documentation/Product-Configuration-Guide.md)
+- [CloudConfig REST API Guide](../api-documentation/REST-API-Guide.md)
+- [Troubleshooting Guide](../troubleshooting/Troubleshooting-Guide.md)
