@@ -1,0 +1,45 @@
+site_name: Ritu — Technical Writing Portfolio
+site_description: Product, Cloud Infrastructure, API, and Docs-as-Code Portfolio
+site_url: https://rrr23497.github.io/Technical_Writing_Portfolio/
+repo_url: https://github.com/RRR23497/Technical_Writing_Portfolio
+repo_name: RRR23497/Technical_Writing_Portfolio
+
+docs_dir: .
+
+exclude_docs: |
+  .github/
+  mkdocs.yml
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
