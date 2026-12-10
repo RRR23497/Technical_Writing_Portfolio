@@ -31,12 +31,12 @@ jobs:
         run: pip install mkdocs-material
 
       - name: Build documentation site
-        run: mkdocs build --site-dir site
+        run: mkdocs build --site-dir /tmp/site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: /tmp/site
 
   deploy:
     environment:
