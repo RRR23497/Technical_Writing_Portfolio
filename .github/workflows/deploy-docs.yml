@@ -30,13 +30,18 @@ jobs:
       - name: Install MkDocs Material
         run: pip install mkdocs-material
 
+      - name: Stage documentation files
+        run: |
+          mkdir -p docs
+          rsync -a --exclude='.git' --exclude='.github' --exclude='mkdocs.yml' --exclude='docs' --exclude='site' ./ docs/
+
       - name: Build documentation site
-        run: mkdocs build --site-dir /tmp/site
+        run: mkdocs build --site-dir site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: /tmp/site
+          path: site
 
   deploy:
     environment:
