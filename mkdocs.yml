@@ -4,7 +4,7 @@ site_url: https://rrr23497.github.io/Technical_Writing_Portfolio/
 repo_url: https://github.com/RRR23497/Technical_Writing_Portfolio
 repo_name: RRR23497/Technical_Writing_Portfolio
 
-docs_dir: .
+docs_dir: docs
 
 exclude_docs: |
   .github/
